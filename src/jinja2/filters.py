@@ -1078,6 +1078,7 @@ def sync_do_slice(
     length = len(seq)
     items_per_slice = length // slices
     slices_with_extra = length % slices
+    largest_slice = items_per_slice + (1 if slices_with_extra else 0)
     offset = 0
 
     for slice_number in range(slices):
@@ -1089,7 +1090,7 @@ def sync_do_slice(
         end = offset + (slice_number + 1) * items_per_slice
         tmp = seq[start:end]
 
-        if fill_with is not None and slice_number >= slices_with_extra:
+        if fill_with is not None and len(tmp) < largest_slice:
             tmp.append(fill_with)
 
         yield tmp
