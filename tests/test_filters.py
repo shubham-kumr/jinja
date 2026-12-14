@@ -166,7 +166,7 @@ class TestFilter:
         t = env.from_string("{{ foo|indent(2, false, true) }}")
         assert t.render(foo=text) == '\n  foo bar\n  "baz"\n  '
         t = env.from_string("{{ foo|indent(2, true, false) }}")
-        assert t.render(foo=text) == '  \n  foo bar\n  "baz"\n'
+        assert t.render(foo=text) == '\n  foo bar\n  "baz"\n'
         t = env.from_string("{{ foo|indent(2, true, true) }}")
         assert t.render(foo=text) == '  \n  foo bar\n  "baz"\n  '
 
@@ -184,6 +184,15 @@ class TestFilter:
         Tests cases where the filter input is a Markup type
         """
         self._test_indent_multiline_template(env, markup=True)
+
+    def test_indent_first_leaves_empty_first_line_alone(self, env):
+        """``first`` indents the first line only when it has content."""
+        t = env.from_string("{% filter indent(4, first=True) %}{% endfilter %}")
+        assert t.render() == ""
+        t = env.from_string("{{ foo|indent(2, first=True) }}")
+        assert t.render(foo="\nbar") == "\n  bar"
+        t = env.from_string("{{ foo|indent(2, first=True, blank=True) }}")
+        assert t.render(foo="") == "  "
 
     def test_indent_width_string(self, env):
         t = env.from_string("{{ 'jinja\nflask'|indent(width='>>> ', first=True) }}")

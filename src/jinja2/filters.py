@@ -851,16 +851,20 @@ def do_indent(
 
     if blank:
         rv = (newline + indention).join(s.splitlines())
+        indent_first = True
     else:
         lines = s.splitlines()
         rv = lines.pop(0)
+        # An empty first line is a blank line, so it is left alone unless blank
+        # is set.
+        indent_first = bool(rv)
 
         if lines:
             rv += newline + newline.join(
                 indention + line if line else line for line in lines
             )
 
-    if first:
+    if first and indent_first:
         rv = indention + rv
 
     return rv

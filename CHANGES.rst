@@ -13,6 +13,9 @@ Unreleased
 -   Use modern packaging metadata with ``pyproject.toml`` instead of ``setup.cfg``.
     :pr:`1793`
 -   Use ``flit_core`` instead of ``setuptools`` as build backend.
+-   The ``indent`` filter with ``first=true`` no longer indents an empty first
+    line unless ``blank=true`` is also set, so the first line of an empty or
+    newline-led string is left as it is. :issue:`2176`
 
 
 Version 3.1.6
